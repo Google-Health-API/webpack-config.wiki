@@ -1,3 +1,73 @@
 # Change Log
 
 ## v5.0.0
+
+- Moved some `Config.*` static methods to external modules:
+
+`Config.Loader` `~>` `ConfigLoader`
+`Config.Finder` `~>` `ConfigFinder`
+`Config.Environment` `~>` `ConfigEnvironment`
+
+Now they can be accessible via `require` or `import`:
+
+```js
+var Config = require('webpack-config');
+
+Config.environment.setAll({
+    env: function() {
+        return process.env.WEBPACK_ENV || process.env.NODE_ENV;
+    }
+});
+
+modules.exports = new Config().extend('./conf/webpack.[env].config.js');
+```
+
+```js
+import {
+    Config,
+    ConfigEnvironment
+} from 'webpack-config';
+
+ConfigEnvironment.INSTANCE.setAll({
+    env: () => process.env.WEBPACK_ENV || process.env.NODE_ENV
+});
+
+export default new Config().extend('./conf/webpack.[env].config.js');
+```
+
+- Added `dependencyTree` property which holds information about all `extend` method calls:
+
+```js
+import Config from 'webpack-config';
+
+let config = new Config();
+
+config.extend('./test/fixtures/webpack.1.config.js');
+
+for (let {node} of config.dependencyTree) {
+  console.log(node.root.filename);
+}
+// ./test/fixtures/webpack.1.config.js
+// ./test/fixtures/webpack.2.config.js
+// ./test/fixtures/webpack.3.config.js
+// ./test/fixtures/webpack.5.config.js
+// ./test/fixtures/webpack.4.config.js
+```
+
+- Now `ConfigFinder` methods return full paths to configs instead of instances of `Config`/`Config[]`.
+
+- Added `ConfigCache` which holds caches of `Config`/`Config[]`.
+
+Now it is easily make it non persistent via `WEBPACK_CONFIG_CACHE=false` environment variable or `ConfigCache#persistent` property:
+
+```
+WEBPACK_CONFIG_CACHE=false npm run build
+```
+
+```js
+import {
+    ConfigCache
+} from 'webpack-config';
+
+ConfigCache.INSTANCE.persistent = false;
+```
