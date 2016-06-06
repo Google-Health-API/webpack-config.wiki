@@ -5,7 +5,7 @@
 - Moved some `Config.*` static methods to external modules. Now they can be accessible via `require`/`import`:
 
 |`var Config = require('webpack-config')`|    |`import { * } from 'webpack-config'`|
-|--------------------|----|-------------------|
+|-------------------:|:--:|:------------------|
 |`Config.Loader`|`~>`|`ConfigLoader`|
 |`Config.Finder`|`~>`|`ConfigFinder`|
 |`Config.Environment`|`~>`|`ConfigEnvironment`|
