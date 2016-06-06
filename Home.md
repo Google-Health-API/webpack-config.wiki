@@ -1,1 +1,1 @@
-Welcome to the webpack-config wiki!
+Welcome to the `webpack-config` wiki!
