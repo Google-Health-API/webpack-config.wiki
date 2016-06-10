@@ -1,5 +1,30 @@
 # Change Log
 
+## v5.1.0
+
+- Exposed `ConfigPatternCache` to make posible to override `ConfigPatternCache#interpolate` property:
+
+```js
+ConfigPatternCache.INSTANCE.interpolate = /{{([\s\S]+?)}}/g;
+```
+
+```js
+import {
+    Config,
+    ConfigEnvironment
+} from 'webpack-config';
+
+ConfigEnvironment.INSTANCE.setAll({
+    env: () => process.env.WEBPACK_ENV || process.env.NODE_ENV
+});
+
+export default new Config().extend('./conf/webpack.{{ env }}.config.js');
+```
+
+- Added some new methods `Config#set`, `Config#remove`, `Config#get`, `Config#has`.
+
+- Added `ConfigBuilder` which helps to build config based on `Config` or `ConfigList`. Also it supports hooks via `ConfigBuilder#applyHooks`.
+
 ## v5.0.0
 
 - Moved some `Config.*` static methods to external modules. Now they can be accessible via `require`/`import`:
