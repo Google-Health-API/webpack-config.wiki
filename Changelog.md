@@ -1,5 +1,25 @@
 # Change Log
 
+## v5.2.0
+
+- Added support of `webpack-config-<name>` naming convention:
+
+```js
+import Config from 'webpack-config';
+
+// Loads from `node_modules/webpack-config-my/webpack.config.js`
+export default new Config().extend('my/webpack.config.js');
+```
+
+Also you can use:
+
+```js
+import Config from 'webpack-config';
+
+// Loads from `node_modules/react-redux/webpack.config.js`
+export default new Config().extend('react-redux/webpack.config.js');
+```
+
 ## v5.1.0
 
 - Exposed `ConfigPatternCache` to make posible to override `ConfigPatternCache#interpolate` property:
