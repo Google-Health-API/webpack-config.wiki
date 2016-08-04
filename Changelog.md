@@ -1,5 +1,41 @@
 # Change Log
 
+## v6.0.0
+
+- Now constructor dependencies automatically injected by [constitute](https://github.com/justmoon/constitute).
+
+- Removed `Config*.INSTANCE` methods.
+
+Now they can be accessible via `require`/`import`:
+
+**Before**
+
+```js
+import { ConfigEnvironment, ConfigCache } from 'webpack-config';
+
+const environment = ConfigEnvironment.INSTANCE,
+    cache = ConfigCache.INSTANCE;
+```
+
+```js
+const ConfigEnvironment = require('webpack-config').ConfigEnvironment,
+    ConfigCache = require('webpack-config').ConfigCache;
+
+const environment = ConfigEnvironment.INSTANCE,
+    cache = ConfigCache.INSTANCE;
+```
+
+**After**
+
+```js
+import { environment, cache } from 'webpack-config';
+```
+
+```js
+const environment = require('webpack-config').environment,
+    cache = require('webpack-config').cache;
+```
+
 ## v5.2.0
 
 - Added support of `webpack-config-<name>` naming convention:
