@@ -1,5 +1,40 @@
 # Change Log
 
+## v7.0.0 [draft]
+
+In favour of simplicity:
+
+- Removed some exported instances:
+
+  * `builder`
+  * `loader`, instead of `loader.loadConfig` please use:
+
+    ```js
+    import Config from 'webpack-config';
+
+    export default = new Config().extend('./conf/webpack.development.config.js');
+    ```
+
+  * `finder`
+  * `stringResolver`
+  * `pathResolver`
+  * `factory`
+
+- Removed some exported classes:
+
+  * `ConfigBuilder`
+  * `ConfigPatternCache`
+  * `ConfigCache`
+  * `ConfigLoader`
+  * `ConfigFinder`
+  * `ConfigStringResolver`
+
+- Removed `FILENAME` static constant from `Config` class, please use:
+
+  ```js
+import { FILENAME } from 'webpack-config';
+  ```
+
 ## v6.0.0
 
 - Now constructor dependencies automatically injected by [constitute](https://github.com/justmoon/constitute).
