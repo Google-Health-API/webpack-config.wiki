@@ -9,7 +9,7 @@ In favour of simplicity:
   * `builder`
   * `loader`, instead of `loader.loadConfig` please use:
 
-    ```js
+    ```javascript
     import Config from 'webpack-config';
 
     export default = new Config().extend('./conf/webpack.development.config.js');
@@ -31,7 +31,7 @@ In favour of simplicity:
 
 - Removed `FILENAME` static constant from `Config` class, please use instead:
 
-  ```js
+  ```javascript
   import { FILENAME } from 'webpack-config';
   ```
 
@@ -45,14 +45,14 @@ Now they can be accessible via `require`/`import`:
 
 **Before**
 
-```js
+```javascript
 import { ConfigEnvironment, ConfigCache } from 'webpack-config';
 
 const environment = ConfigEnvironment.INSTANCE,
     cache = ConfigCache.INSTANCE;
 ```
 
-```js
+```javascript
 const ConfigEnvironment = require('webpack-config').ConfigEnvironment,
     ConfigCache = require('webpack-config').ConfigCache;
 
@@ -62,11 +62,11 @@ const environment = ConfigEnvironment.INSTANCE,
 
 **After**
 
-```js
+```javascript
 import { environment, cache } from 'webpack-config';
 ```
 
-```js
+```javascript
 const environment = require('webpack-config').environment,
     cache = require('webpack-config').cache;
 ```
@@ -75,7 +75,7 @@ const environment = require('webpack-config').environment,
 
 - Added support of `webpack-config-<name>` naming convention:
 
-```js
+```javascript
 import Config from 'webpack-config';
 
 // Loads from `node_modules/webpack-config-my/webpack.config.js`
@@ -84,7 +84,7 @@ export default new Config().extend('my/webpack.config.js');
 
 Also you can use:
 
-```js
+```javascript
 import Config from 'webpack-config';
 
 // Loads from `node_modules/react-redux/webpack.config.js`
@@ -95,11 +95,11 @@ export default new Config().extend('react-redux/webpack.config.js');
 
 - Exposed `ConfigPatternCache` to make posible to override `ConfigPatternCache#interpolate` property:
 
-```js
+```javascript
 ConfigPatternCache.INSTANCE.interpolate = /{{([\s\S]+?)}}/g;
 ```
 
-```js
+```javascript
 import {
     Config,
     ConfigEnvironment
@@ -126,7 +126,7 @@ export default new Config().extend('./conf/webpack.{{ env }}.config.js');
 |`Config.Finder`|`~>`|`ConfigFinder`|
 |`Config.Environment`|`~>`|`ConfigEnvironment`|
 
-```js
+```javascript
 var Config = require('webpack-config');
 
 Config.environment.setAll({
@@ -138,7 +138,7 @@ Config.environment.setAll({
 modules.exports = new Config().extend('./conf/webpack.[env].config.js');
 ```
 
-```js
+```javascript
 import {
     Config,
     ConfigEnvironment
@@ -153,7 +153,7 @@ export default new Config().extend('./conf/webpack.[env].config.js');
 
 - Added `dependencyTree` property which holds information about all `extend` method calls:
 
-```js
+```javascript
 import Config from 'webpack-config';
 
 let config = new Config();
@@ -180,7 +180,7 @@ Now it is easily make it non persistent via `WEBPACK_CONFIG_CACHE=false` environ
 WEBPACK_CONFIG_CACHE=false npm run build
 ```
 
-```js
+```javascript
 import {
     ConfigCache
 } from 'webpack-config';
