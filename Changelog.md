@@ -29,10 +29,10 @@ In favour of simplicity:
   * `ConfigFinder`
   * `ConfigStringResolver`
 
-- Removed `FILENAME` static constant from `Config` class, please use:
+- Removed `FILENAME` static constant from `Config` class, please use instead:
 
   ```js
-import { FILENAME } from 'webpack-config';
+  import { FILENAME } from 'webpack-config';
   ```
 
 ## v6.0.0
