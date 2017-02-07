@@ -15,7 +15,7 @@ In favour of simplicity:
     export default = new Config().extend('./conf/webpack.development.config.js');
     ```
 
-  * `finder`
+  * `finder`, please use `fs` module to walk through directory tree and find the appropriate path which meets your requirements
   * `stringResolver`
   * `pathResolver`
   * `factory`
