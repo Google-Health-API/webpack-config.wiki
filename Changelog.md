@@ -1,6 +1,6 @@
 # Change Log
 
-## v7.0.0 [draft]
+## v7.0.0
 
 In favour of simplicity:
 
